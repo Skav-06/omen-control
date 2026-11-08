@@ -1,0 +1,250 @@
+<UserControl x:Class="OmenControl.Views.PerformanceControlView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:OmenControl.Controls"
+             Background="{StaticResource PageBg}">
+    <UserControl.Resources>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="RangeText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="BigTemp" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource DigitFont}"/>
+            <Setter Property="FontSize" Value="66"/>
+            <Setter Property="Foreground" Value="{StaticResource DigitGreen}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="BigTempLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="21"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,14,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,24,40,40">
+
+            <!-- Power mode -->
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Power Mode" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Border Style="{StaticResource InfoBadge}" ToolTip="Fn + P cycles power modes.">
+                    <TextBlock Text="i" Foreground="#222" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <TextBlock Text="Hot Key: Fn + P" FontSize="17" Margin="18,0,0,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="StatusText" FontSize="14" Foreground="{StaticResource TextSecondary}" Margin="40,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,28,0,0">
+                <RadioButton x:Name="ModeEco" GroupName="mode" Style="{StaticResource ModeTile}" Tag="{StaticResource IconEco}" Content="ECO"/>
+                <RadioButton x:Name="ModeBalanced" GroupName="mode" Style="{StaticResource ModeTile}" Tag="{StaticResource IconBalanced}" Content="Balanced"/>
+                <RadioButton x:Name="ModePerformance" GroupName="mode" Style="{StaticResource ModeTile}" Tag="{StaticResource IconPerformance}" Content="Performance"/>
+                <RadioButton x:Name="ModeUnleashed" GroupName="mode" Style="{StaticResource ModeTile}" Tag="{StaticResource IconUnleashed}" Content="Unleashed"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,36,0,0">
+                <CheckBox x:Name="ApplyWindowsMode" Content="Apply to Windows Power Mode"/>
+                <Border Style="{StaticResource InfoBadge}" ToolTip="Also switches the Windows power mode (Best efficiency / Balanced / Best performance).">
+                    <TextBlock Text="i" Foreground="#222" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+            </StackPanel>
+
+            <Border Height="1" Background="{StaticResource Divider}" Margin="120,26,120,30"/>
+
+            <!-- Thermal / Power tabs -->
+            <StackPanel Orientation="Horizontal">
+                <RadioButton x:Name="TabThermal" GroupName="settingsTab" Style="{StaticResource PillTab}" Content="THERMAL SETTINGS" IsChecked="True"/>
+                <RadioButton x:Name="TabPower" GroupName="settingsTab" Style="{StaticResource PillTab}" Content="POWER SETTINGS"/>
+            </StackPanel>
+
+            <!-- THERMAL SETTINGS -->
+            <!-- Wraps the fan cleaner column below when the window is too narrow for HP's four-column layout. -->
+            <WrapPanel x:Name="ThermalPanel" Margin="0,36,0,0">
+
+                <!-- Fan mode + manual slider -->
+                <StackPanel Width="330">
+                    <Border Background="{StaticResource FanPill}" CornerRadius="20" Width="180" Height="40" HorizontalAlignment="Left" Margin="10,0,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="-6,0,0,0">
+                            <RadioButton x:Name="FanMax" GroupName="fan" Style="{StaticResource FanDot}"/>
+                            <RadioButton x:Name="FanAuto" GroupName="fan" Style="{StaticResource FanDot}"/>
+                            <RadioButton x:Name="FanManual" GroupName="fan" Style="{StaticResource FanDot}"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <TextBlock x:Name="LblMax" Text="MAX" FontSize="17" Width="68"/>
+                        <TextBlock x:Name="LblAuto" Text="AUTO" FontSize="17" Width="66"/>
+                        <TextBlock x:Name="LblManual" Text="MANUAL" FontSize="17"/>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ManualPanel" Margin="0,40,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Label}" Text="System fan"/>
+                            <TextBlock x:Name="ManualRpmText" Style="{StaticResource Label}" Margin="12,0,0,0"/>
+                            <Border Style="{StaticResource InfoBadge}" ToolTip="Fixed fan speed. Ignored while Dynamic fan curve is on.">
+                                <TextBlock Text="i" Foreground="#222" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                        <Slider x:Name="ManualSlider" Style="{StaticResource GradientSlider}" Background="{StaticResource FanSliderTrack}"
+                                Minimum="0" Maximum="100" Width="300" HorizontalAlignment="Left" Margin="0,30,0,0"/>
+                        <Grid Width="300" HorizontalAlignment="Left" Margin="0,10,0,0">
+                            <TextBlock Text="LOW" Foreground="{StaticResource TextDim}" FontSize="14"/>
+                            <TextBlock Text="HIGH" Foreground="{StaticResource TextDim}" FontSize="14" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Live fan readouts (this laptop has two fans: CPU and GPU) -->
+                    <StackPanel Orientation="Horizontal" Margin="0,34,0,0">
+                        <Border Background="{StaticResource TileBg}" Width="140" Padding="14,10" Margin="0,0,16,0">
+                            <StackPanel>
+                                <TextBlock Text="CPU FAN" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                <TextBlock x:Name="CpuFanRpm" Text="--" FontFamily="{StaticResource DigitFont}" FontSize="30" Foreground="{StaticResource DigitGreen}"/>
+                                <TextBlock Text="RPM" FontSize="11" Foreground="{StaticResource TextDim}" Margin="0,-4,0,6"/>
+                                <Grid Height="4">
+                                    <Border Background="#333333" CornerRadius="2"/>
+                                    <Border x:Name="CpuFanBar" Background="{StaticResource AccentGradient}" CornerRadius="2" HorizontalAlignment="Left" Width="0"/>
+                                </Grid>
+                                <TextBlock x:Name="CpuFanSource" FontSize="11" Foreground="{StaticResource TextDim}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{StaticResource TileBg}" Width="140" Padding="14,10">
+                            <StackPanel>
+                                <TextBlock Text="GPU FAN" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextSecondary}"/>
+                                <TextBlock x:Name="GpuFanRpm" Text="--" FontFamily="{StaticResource DigitFont}" FontSize="30" Foreground="{StaticResource DigitGreen}"/>
+                                <TextBlock Text="RPM" FontSize="11" Foreground="{StaticResource TextDim}" Margin="0,-4,0,6"/>
+                                <Grid Height="4">
+                                    <Border Background="#333333" CornerRadius="2"/>
+                                    <Border x:Name="GpuFanBar" Background="{StaticResource AccentGradient}" CornerRadius="2" HorizontalAlignment="Left" Width="0"/>
+                                </Grid>
+                                <TextBlock x:Name="GpuFanSource" FontSize="11" Foreground="{StaticResource TextDim}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock x:Name="LiveFanText" Margin="0,12,0,0" FontSize="13" Foreground="#F7931E" TextWrapping="Wrap" Width="300" HorizontalAlignment="Left"/>
+                </StackPanel>
+
+                <!-- Fan curve -->
+                <StackPanel x:Name="CurvePanel" Width="490">
+                    <StackPanel Orientation="Horizontal" Margin="70,0,0,0">
+                        <CheckBox x:Name="DynamicCurve" Content="Dynamic fan curve" FontSize="17"/>
+                        <Border Style="{StaticResource InfoBadge}" ToolTip="Fan speed follows the curve below, based on the reference temperature.">
+                            <TextBlock Text="i" Foreground="#222" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock x:Name="CurveTempText" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Left" Margin="190,14,0,6"/>
+                    <Grid Height="354">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="400"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Max" Foreground="{StaticResource TextSecondary}" FontSize="14" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+                        <TextBlock Text="RPM" Foreground="{StaticResource TextSecondary}" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,12,24"/>
+                        <TextBlock x:Name="CurveMinText" Text="Min" Foreground="{StaticResource TextSecondary}" FontSize="14" VerticalAlignment="Bottom" HorizontalAlignment="Right" Margin="0,0,12,24" TextAlignment="Right"/>
+                        <c:FanCurveGraph x:Name="CurveGraph" Grid.Column="1"/>
+                    </Grid>
+                    <Grid Margin="60,4,0,0" Width="400" HorizontalAlignment="Left">
+                        <TextBlock Text="Temperature" Foreground="{StaticResource TextSecondary}" FontSize="14" HorizontalAlignment="Center"/>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Reference temp -->
+                <Grid Width="230" Margin="10,60,0,0">
+                    <StackPanel VerticalAlignment="Top">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Label}" Text="Reference Temp:" FontSize="17"/>
+                            <Border Style="{StaticResource InfoBadge}" ToolTip="Each temperature has its own curve. CPU fan follows the higher of the CPU and Chassis curves; GPU fan follows the higher of the GPU and Chassis curves.">
+                                <TextBlock Text="i" Foreground="#222" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </StackPanel>
+                        <ComboBox x:Name="RefTemp" Width="165" HorizontalAlignment="Left" Margin="0,16,0,0">
+                            <ComboBoxItem Content="CPU"/>
+                            <ComboBoxItem Content="GPU"/>
+                            <ComboBoxItem Content="Chassis"/>
+                        </ComboBox>
+                        <TextBlock x:Name="CurveOutputText" FontSize="14" Foreground="{StaticResource TextSecondary}"
+                                   Margin="0,22,0,0" LineHeight="22"/>
+                        <TextBlock Text="Chassis curve drives:" FontSize="15" Margin="0,22,0,0"/>
+                        <ComboBox x:Name="ChassisDrives" Width="165" HorizontalAlignment="Left" Margin="0,10,0,0">
+                            <ComboBoxItem Content="Both fans"/>
+                            <ComboBoxItem Content="CPU fan only"/>
+                            <ComboBoxItem Content="GPU fan only"/>
+                        </ComboBox>
+                        <CheckBox x:Name="AllowFanStop" Content="Allow fan stop" FontSize="15" Margin="0,18,0,0"
+                                  ToolTip="Off: 0% = 800 RPM, the lowest speed both fans hold steadily. On: 0% = near stop (about 100 RPM); fans may stall and restart."/>
+                        <Button x:Name="ResetCurve" Content="Reset to default" Style="{StaticResource LightButton}"
+                                HorizontalAlignment="Left" Margin="0,24,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Fan cleaner -->
+                <StackPanel Width="280" Margin="20,0,0,30">
+                    <Border BorderBrush="White" BorderThickness="1.5" CornerRadius="3" Padding="12,6" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="20" Height="20" Stroke="White" StrokeThickness="2" VerticalAlignment="Center"/>
+                            <TextBlock Text="With Fan Cleaner&#x0a;Technology" FontSize="12" FontWeight="SemiBold" Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" Margin="0,30,0,0">
+                        <CheckBox x:Name="DisableAutoClean" Content="Disable automatic fan cleaning" FontSize="15"/>
+                        <Border Style="{StaticResource InfoBadge}" ToolTip="HP's app reverses the fans periodically to clear dust. This app only cleans when you press the button.">
+                            <TextBlock Text="i" Foreground="#222" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                    <Button x:Name="FanCleanButton" Content="START FAN CLEAN" Style="{StaticResource LightButton}" Width="222" Margin="0,34,0,0" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </WrapPanel>
+
+            <!-- POWER SETTINGS -->
+            <Grid x:Name="PowerPanel" Margin="0,36,0,0" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="560"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel x:Name="PowerLeft"/>
+                <StackPanel x:Name="PowerRight" Grid.Column="1"/>
+                <TextBlock x:Name="PowerLimitText" Grid.Row="1" Grid.ColumnSpan="2" FontSize="14" Foreground="#F7931E"
+                           VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="PowerReset" Content="RESET TO DEFAULT" Style="{StaticResource LightButton}" Margin="0,0,20,0"/>
+                    <Button x:Name="PowerApply" Content="APPLY" Style="{StaticResource LightButton}" Width="126" IsEnabled="False"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Height="1" Background="{StaticResource Divider}" Margin="120,40,120,26"/>
+
+            <!-- System temperature -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="270"/>
+                    <ColumnDefinition Width="270"/>
+                    <ColumnDefinition Width="270"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="System Temperature" FontSize="24" FontWeight="SemiBold"/>
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="CpuTempText" Style="{StaticResource BigTemp}" Text="--°C"/>
+                    <TextBlock Style="{StaticResource BigTempLabel}" Text="CPU Temperature"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock x:Name="GpuTempText" Style="{StaticResource BigTemp}" Text="--°C"/>
+                    <TextBlock Style="{StaticResource BigTempLabel}" Text="GPU Temperature"/>
+                </StackPanel>
+                <StackPanel Grid.Column="3">
+                    <TextBlock x:Name="ChassisTempText" Style="{StaticResource BigTemp}" Text="--°C"/>
+                    <TextBlock Style="{StaticResource BigTempLabel}" Text="Chassis Temperature"/>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

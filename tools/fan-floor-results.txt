@@ -1,0 +1,23 @@
+﻿Fan floor test 10/30/2026 14:34:57
+--- GPU fan (other fan held at level 40)
+GPU level 21 (asked 2100 RPM): rc=0 measured CPU=4000 GPU=2100
+GPU level 18 (asked 1800 RPM): rc=0 measured CPU=4000 GPU=1800
+GPU level 15 (asked 1500 RPM): rc=0 measured CPU=4000 GPU=1500
+GPU level 12 (asked 1200 RPM): rc=0 measured CPU=4000 GPU=1200
+GPU level 10 (asked 1000 RPM): rc=0 measured CPU=4000 GPU=1000
+GPU level  8 (asked  800 RPM): rc=0 measured CPU=4000 GPU=800
+GPU level  6 (asked  600 RPM): rc=0 measured CPU=4000 GPU=800
+GPU level  4 (asked  400 RPM): rc=0 measured CPU=4000 GPU=1000
+GPU level  2 (asked  200 RPM): rc=0 measured CPU=4000 GPU=200
+GPU level  1 (asked  100 RPM): rc=0 measured CPU=4000 GPU=100
+--- CPU fan (other fan held at level 40)
+CPU level 21 (asked 2100 RPM): rc=0 measured CPU=2100 GPU=2600
+CPU level 18 (asked 1800 RPM): rc=0 measured CPU=1800 GPU=4000
+CPU level 15 (asked 1500 RPM): rc=0 measured CPU=1500 GPU=4000
+CPU level 12 (asked 1200 RPM): rc=0 measured CPU=1200 GPU=4000
+CPU level 10 (asked 1000 RPM): rc=0 measured CPU=1000 GPU=4000
+CPU level  8 (asked  800 RPM): rc=0 measured CPU=800 GPU=4000
+CPU level  6 (asked  600 RPM): rc=0 measured CPU=700 GPU=4000
+CPU level  4 (asked  400 RPM): rc=0 measured CPU=200 GPU=4000
+CPU level  2 (asked  200 RPM): rc=0 measured CPU=500 GPU=4000
+CPU level  1 (asked  100 RPM): rc=0 measured CPU=400 GPU=4000
